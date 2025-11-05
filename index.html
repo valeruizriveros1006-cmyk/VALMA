@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VALMA SUNGLASSES</title>
+  <meta name="description" content="Tienda de gafas de sol elegantes y modernas - VALMA Sunglasses." />
+  <style>
+    :root {
+      --bg: #fffaf3;
+      --panel: #f5e1c8;
+      --card: #fff6e9;
+      --text: #3b2f2f;
+      --muted: #6b5b4d;
+      --accent: #d4a373;
+      --ok: #b68d40;
+      --warn: #c94c4c;
+      --info: #8a6e45;
+      --border: #dec7a1;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+    header {
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      color: var(--accent);
+      margin: 0;
+    }
+    .filtros {
+      margin-top: 10px;
+    }
+    select {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+    }
+    #productos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .producto {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s;
+    }
+    .producto:hover {
+      transform: translateY(-4px);
+    }
+    .producto img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+    .producto button {
+      background: var(--ok);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .carrito {
+      background: var(--panel);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 30px;
+      text-align: left;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    #lista-carrito {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0;
+    }
+    #lista-carrito li {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .qty button {
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px 8px;
+      cursor: pointer;
+      color: var(--text);
+    }
+    .remove {
+      background: var(--warn);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .totales p {
+      margin: 6px 0;
+    }
+    .total strong {
+      font-size: 1.2em;
+    }
+    .acciones {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .vaciar, .finalizar {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 12px;
+      cursor: pointer;
+      color: #fff;
+    }
+    .vaciar {
+      background: var(--warn);
+    }
+    .finalizar {
+      background: var(--info);
+    }
+    .pago {
+      margin-top: 16px;
+      background: var(--card);
+      padding: 12px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>VALMA SUNGLASSES</h1>
+    <p>Elegancia y estilo en cada mirada 😎</p>
+
+    <div class="filtros">
+      <label for="categoria">Filtrar por categoría:</label>
+      <select id="categoria">
+        <option value="todos">Todos</option>
+        <option value="Hombre">Hombre</option>
+        <option value="Mujer">Mujer</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+    </div>
+  </header>
+
+  <main>
+    <section id="productos"></section>
+
+    <section class="carrito">
+      <h2>🛒 Carrito</h2>
+      <p><strong>Productos en carrito: <span id="cantidad-carrito">0</span></strong></p>
+      <ul id="lista-carrito"></ul>
+
+      <div class="totales">
+        <p>Subtotal: <strong id="subtotal-text">$0</strong></p>
+        <p>Descuento: <strong id="descuento-text">$0</strong></p>
+        <p>Impuestos: <strong id="impuestos-text">$0</strong></p>
+        <p class="total">Total: <strong id="total-text">$0</strong></p>
+      </div>
+
+      <div class="acciones">
+        <button id="btn-vaciar" class="vaciar">🧼 Vaciar</button>
+        <button id="btn-finalizar" class="finalizar">✅ Finalizar</button>
+      </div>
+
+      <div class="pago">
+        <h3>💳 Método de pago</h3>
+        <div id="paypal-button-container" style="margin-top:10px; display:none;"></div>
+        <p style="font-size:0.9em; color:var(--muted)">⚠️ Usa PayPal sandbox (Client ID: sb) para pruebas.</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=COP&components=buttons"></script>
+  <script>
+    const MONEDA = 'COP';
+    const LOCALE = 'es-CO';
+    const TAX_RATE = 0.19;
+    const DESCUENTO = 0.00;
+    const money = new Intl.NumberFormat(LOCALE, { style: 'currency', currency: MONEDA });
+
+    const productos = [
+      { id: 1, nombre: "Gold", precio: 25000, categoria: "Mujer", img: "https://m.media-amazon.com/images/I/51XW8PyLWgL._AC_SY675_.jpg" },
+      { id: 2, nombre: "Silver", precio: 25000, categoria: "Unisex", img: "https://images-na.ssl-images-amazon.com/images/I/511KeEdl1IL._AC_UL600_SR600,600_.jpg" },
+      { id: 3, nombre: "Magenta", precio: 30000, categoria: "Mujer", img: "https://m.media-amazon.com/images/I/61MVYAgXYJL._AC_UY1000_.jpg" },
+      { id: 4, nombre: "Sever", precio: 18000, categoria: "Hombre", img: "https://down-mx.img.susercontent.com/file/sg-11134201-7rd6t-m7pzdrbpsjt960" },
+      { id: 5, nombre: "Print", precio: 22000, categoria: "Unisex", img: "https://i5.walmartimages.com/asr/b0a78192-f2d0-494a-97a8-2c33d2588e1d.89518f93c0530accc04f47b78c075848.jpeg?odnHeight=612&odnWidth=612&odnBg=FFFFFF" }
+    ];
+
+    let carrito = new Map();
+    const el = {
+      contProds: document.getElementById('productos'),
+      lista: document.getElementById('lista-carrito'),
+      subtotal: document.getElementById('subtotal-text'),
+      descuento: document.getElementById('descuento-text'),
+      impuestos: document.getElementById('impuestos-text'),
+      total: document.getElementById('total-text'),
+      cantidad: document.getElementById('cantidad-carrito'),
+      select: document.getElementById('categoria'),
+      btnVaciar: document.getElementById('btn-vaciar'),
+      btnFinal: document.getElementById('btn-finalizar'),
+      paypal: document.getElementById('paypal-button-container')
+    };
+
+    function renderProductos(lista) {
+      el.contProds.innerHTML = '';
+      lista.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'producto';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.nombre}">
+          <h3>${p.nombre}</h3>
+          <p>${money.format(p.precio)}</p>
+          <button data-add="${p.id}">Agregar</button>
+        `;
+        el.contProds.appendChild(card);
+      });
+    }
+
+    function filtrar() {
+      const cat = el.select.value;
+      const filtrados = cat === 'todos' ? productos : productos.filter(p => p.categoria === cat);
+      renderProductos(filtrados);
+      localStorage.setItem('filtro_categoria', cat);
+    }
+
+    function totales() {
+      const subtotal = [...carrito.values()].reduce((a, i) => a + i.precio * i.cantidad, 0);
+      const descuento = Math.min(DESCUENTO, subtotal);
+      const impuestos = (subtotal - descuento) * TAX_RATE;
+      const total = subtotal - descuento + impuestos;
+      return { subtotal, descuento, impuestos, total };
+    }
+
+    function pintarCarrito() {
+      el.lista.innerHTML = '';
+      carrito.forEach(item => {
+        const li = document.createElement('li');
+        li.innerHTML = `
+          <span>${item.nombre} - ${money.format(item.precio)} x${item.cantidad}</span>
+          <div class="qty">
+            <button data-dec="${item.id}">−</button>
+            <span>${item.cantidad}</span>
+            <button data-inc="${item.id}">+</button>
+            <button class="remove" data-del="${item.id}">❌</button>
+          </div>
+        `;
+        el.lista.appendChild(li);
+      });
+
+      const { subtotal, descuento, impuestos, total } = totales();
+      el.subtotal.textContent = money.format(subtotal);
+      el.descuento.textContent = money.format(descuento);
+      el.impuestos.textContent = money.format(impuestos);
+      el.total.textContent = money.format(total);
+      el.cantidad.textContent = [...carrito.values()].reduce((a, i) => a + i.cantidad, 0);
+
+      el.paypal.style.display = total > 0 ? 'block' : 'none';
+      renderPayPal(total);
+      localStorage.setItem('carrito', JSON.stringify(Array.from(carrito.entries())));
+    }
+
+    function add(id) {
+      const p = productos.find(x => x.id === id);
+      if (!p) return;
+      const it = carrito.get(id);
+      if (it) it.cantidad++;
+      else carrito.set(id, { ...p, cantidad: 1 });
+      pintarCarrito();
+    }
+
+    function dec(id) {
+      const it = carrito.get(id);
+      if (!it) return;
+      it.cantidad--;
+      if (it.cantidad <= 0) carrito.delete(id);
+      pintarCarrito();
+    }
+
+    function del(id) {
+      carrito.delete(id);
+      pintarCarrito();
+    }
+
+    function renderPayPal(total) {
+      if (!window.paypal) return;
+      el.paypal.innerHTML = '';
+      paypal.Buttons({
+        createOrder: (data, actions) =>
+          actions.order.create({
+            purchase_units: [{ amount: { value: total.toFixed(2), currency_code: MONEDA } }],
+          }),
+        onApprove: (data, actions) =>
+          actions.order.capture().then(() => {
+            alert("¡Gracias por tu compra!");
+            carrito.clear();
+            pintarCarrito();
+          }),
+      }).render('#paypal-button-container');
+    }
+
+    document.addEventListener('click', e => {
+      const addBtn = e.target.closest('[data-add]');
+      const incBtn = e.target.closest('[data-inc]');
+      const decBtn = e.target.closest('[data-dec]');
+      const delBtn = e.target.closest('[data-del]');
+      if (addBtn) add(+addBtn.dataset.add);
+      if (incBtn) add(+incBtn.dataset.inc);
+      if (decBtn) dec(+decBtn.dataset.dec);
+      if (delBtn) del(+delBtn.dataset.del);
+    });
+
+    el.select.addEventListener('change', filtrar);
+    el.btnVaciar.addEventListener('click', () => {
+      if (confirm("¿Vaciar carrito?")) {
+        carrito.clear();
+        pintarCarrito();
+      }
+    });
+    el.btnFinal.addEventListener('click', () => {
+      if (carrito.size === 0) return alert("El carrito está vacío.");
+      alert("Compra finalizada. ¡Gracias!");
+      carrito.clear();
+      pintarCarrito();
+    });
+
+    (function init() {
+      const filtro = localStorage.getItem('filtro_categoria');
+      if (filtro) el.select.value = filtro;
+      const data = localStorage.getItem('carrito');
+      if (data) carrito = new Map(JSON.parse(data));
+      filtrar();
+      pintarCarrito();
+    })();
+  </script>
+</body>
+</html>
